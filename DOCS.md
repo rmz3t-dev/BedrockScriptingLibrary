@@ -1,25 +1,21 @@
-## Classes
-- RMZWorld
-```
-const RMZWorld = new RMZWorld(World)
-```
-- RMZEntity
-```
-const RMZEntity = new RMZEntity(Entity)
-```
-
 ## Interfaces
-- RMZWorld
+- `Tick` add action into world tick
 ```
-Tick - RMZWorld.Tick((RMZWorld) => { <your action> }) - Add action into world tick
+RMZWorld.Tick((RMZWorld) => {
+  ...
+});
 ```
 
 ## Methods
-- RMZWorld
+- `RMZWorld`
 ```
-SendMessage(Message) - RMZWorld.SendMessage("Hello!") - Send message for all players
+SendMessage(Message)
+  desc: Send message for all players
+  ex: RMZWorld.SendMessage("Hello!");
 ```
-- RMZEntity
+- `RMZEntity`
 ```
-GetOrig() - RMZEntity.GetOrig().kill() - Get original entity object 
+GetOrig()
+  desc: Get original entity object
+  ex: RMZEntity.GetOrig().kill();
 ```

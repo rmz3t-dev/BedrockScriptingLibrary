@@ -51,15 +51,13 @@ MyAddonsBP/
 - ~~`OnChatSend(callback: (Message: string) => void)` triggered before chat received~~ **UNTESTED**
 - `OnEntitySpawn(callback: (Entity: RMZEntity, Cause: string) => void)` triggered after entity spawned
 - `OnPlayerSpawn(callback: (Player: RMZEntity, FirstSpawn: boolean) => void)` triggered after player spawned
-- `OnPlayerHealthChange(callback: (Player: RMZEntity, OldHPValue: number, NewHPValue: number) => void)` triggered after player health changed
-- `OnPlayerTakeDamage(callback: (Player: RMZEntity, DamageFrom: RMZEntity | undefined, Cause: string, Damage: number) => void)` triggered after player hurt (fall, enemy attack, etc)
-- `OnPlayerKilling(callback: (Player: RMZEntity, Entity: RMZEntity | undefined, Cause: string) => void)` triggered after player killing entity or other player
-- `OnPlayerKilled(callback: (Player: RMZEntity, Entity: RMZEntity | undefined, Cause: string) => void)` triggered after player killed
-- `OnEnemyTakeDamage(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string, Damage: number) => void)` triggered after entity hurt by player attack
-- `OnEnemyKilling(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string) => void)` triggered after entity killing player
-- `OnEnemyKilled(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string) => void)` triggered after entity killed by player
+- `OnPlayerHealing(callback: (Player: RMZEntity, NewHPValue: number) => void)` triggered after player healing
+- `OnPlayerTakeDamage(callback: (Player: RMZEntity, Attacker: RMZEntity | undefined, Damage: number, Cause: string) => void)` triggered after player hurt (fall, enemy attack, etc)
+- `OnPlayerKilling(callback: (Player: RMZEntity, Target: RMZEntity | undefined, Cause: string) => void)` triggered after player killing entity or other player
+- `OnPlayerKilled(callback: (Player: RMZEntity, Killer: RMZEntity | undefined, Cause: string) => void)` triggered after player killed
+- `OnPlayerAttack(callback: (Player: RMZEntity, Entity: RMZEntity, Damage: number, Cause: string) => void)` triggered after entity hurt by player attack
 ```js
-import { PrintLog, RMZWorld } from "./BedrockScriptingLibrary/rmz_api.js"
+import { RMZWorld } from "./BedrockScriptingLibrary/rmz_api.js"
 
 RMZWorld.OnScriptLoaded((World) => {
     World.AddCommand("rmz:helloworld", "Say hello world", "Message sent to all players", (origin) => {
@@ -91,7 +89,7 @@ RMZWorld.OnPlayerSpawn((Player, FirstSpawn) => {
 - `JsonStr(Data: any) => string` same as `JSON.stringify`
 
 ## Methods `RMZWorld`
-- `GetOrig() => World` get original world object
+- `O() => World` get original world object
 - `AddCommand(Command: string, Description: string, SuccessMessage: string, callback: (origin: CustomCommandOrigin) => void) => void` register new slash commands
 
 ## Static Methods `RMZWorld`
@@ -104,12 +102,14 @@ RMZWorld.OnPlayerSpawn((Player, FirstSpawn) => {
 - ~~`UnbanWord(Word: string) => void` remove word from banned list~~ **UNTESTED**
 
 ## Methods `RMZEntity`
-- `GetOrig() => Entity` get original entity object
+- `O() => Entity` get original entity object
 - `IsValid() => boolean` return `true` if entity is valid
 - `IsHaveHealth() => boolean` return `true` if entity have health (mobs, hostile, etc)
 - `IsPlayer() => boolean` return `true` if entity is player
 - `GetId() => string` get entity type id (ex: minecraft:zombie)
 - `GetDimensionId() => string` get entity dimension id (ex: minecraft:overworld)
+- `GetPosStr() => string` get position as string (ex: X Y Z)
+- `GetPos() => Vector3` get position as Vector3
 - `Attack(Damage: number) => void` same as `applyDamage`
 - `SendMessage(Message: string) => void` send message (only players)
 - `SetMovement(Speed: number) => void` set entity movement speed

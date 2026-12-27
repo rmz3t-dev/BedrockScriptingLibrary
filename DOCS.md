@@ -11,7 +11,7 @@
 - `OnEnemyTakeDamage(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string, Damage: number) => void)` triggered after entity hurt by player attack
 - `OnEnemyKilling(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string) => void)` triggered after entity killing player
 - `OnEnemyKilled(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string) => void)` triggered after entity killed by player
-```
+```js
 RMZWorld.OnScriptLoaded((World) => {
     World.AddCommand("rmz:helloworld", "Say hello world", "Message sent to all players", (origin) => {
         RMZWorld.SendMessage("Hello World!");

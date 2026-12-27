@@ -1,5 +1,5 @@
 ## Including
-- Download [BedrockScriptingLibrary,zip](modbay.org/rmz3t) here and extract into your `scripts` folders
+- Download [BedrockScriptingLibrary.zip](modbay.org/rmz3t) here and extract into your `scripts` folders
 - After extracting, add this code into your entry script `import { RMZWorld } from "./rmz_api.js";`
 - If you need, you can add more functions from rmz_api.js `PrintLog` `JsonStr` `RMZEntity`
 - Supported `@minecraft/server` 2.2.0+

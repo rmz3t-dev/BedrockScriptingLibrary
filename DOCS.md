@@ -20,10 +20,10 @@ RMZWorld.OnEnemyTakeDamage((entity) => {
 ```
 
 ## Global Functions (Without class)
-- `PrintLog(arg0: any) => void (static)` Print to gui or file log
+- `PrintLog(arg0: any) => void` `(static)` Print to gui or file log
 
 ## Methods `RMZWorld`
-- `SendMessage(arg0: string) => void (static)` Send message for all players
+- `SendMessage(arg0: string) => void` `(static)` Send message for all players
 
 ## Methods `RMZEntity`
-- `GetOrig() => Entity (non-static)` Get original entity object
+- `GetOrig() => Entity` `(non-static)` Get original entity object

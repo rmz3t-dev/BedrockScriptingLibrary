@@ -13,7 +13,7 @@
 - `OnEnemyKilled(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string) => void)` triggered after entity killed by player
 ```
 RMZWorld.OnScriptLoaded((World) => {
-    AddCommand("rmz:helloworld", "Say hello world", "Message send to all players", (origin) => {
+    World.AddCommand("rmz:helloworld", "Say hello world", "Message sent to all players", (origin) => {
         RMZWorld.SendMessage("Hello World!");
         //...
     });

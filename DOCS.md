@@ -1,8 +1,49 @@
 ## Including
-- Download [BedrockScriptingLibrary.zip](modbay.org/rmz3t) here and extract into your `scripts` folders
-- After extracting, add this code into your entry script `import { RMZWorld } from "./rmz_api.js";`
+- Download [BedrockScriptingLibrary.zip](https://modbay.org/user/rmzdev) here and extract into your `scripts` folders
+- After extracting, add this code into your entry script `import { RMZWorld } from "./BedrockScriptingLibrary/rmz_api.js";`
 - If you need, you can add more functions from rmz_api.js `PrintLog` `JsonStr` `RMZEntity`
 - Supported `@minecraft/server` 2.2.0+
+- Behavior pack folders
+```
+MyAddonsBP/
+├── scripts/
+│   ├── BedrockScriptingLibrary/
+│   │   ├── rmz_api.js
+│   │   └── LICENSE
+│   └── main.js    < your entry script
+└── manifest.json
+```
+- Behavior pack manifest (replace `<UUID>` with [random uuid](https://uuidtools.com/)), [manifest source](https://wiki.bedrock.dev/scripting/scripting-intro)
+```json
+{
+    "format_version": 2,
+    "header": {
+        "name": "Bedrock Add-ons",
+        "description": "Script API Template",
+        "uuid": "<UUID>",
+        "version": "1.0.0",
+        "min_engine_version": [1, 21, 114]
+    },
+    "modules": [
+        {
+            "uuid": "<UUID>",
+            "version": "1.0.0",
+            "type": "script",
+            "language": "javascript",
+            // Your entry file; where Minecraft will read your code from.
+            "entry": "scripts/main.js"
+        }
+    ],
+    // Uncomment to use eval() and Function() inside your code (unrecommended), remove if not necessary
+    // "capabilities": ["script_eval"],
+    "dependencies": [
+        {
+            "module_name": "@minecraft/server",
+            "version": "2.2.0"
+        }
+    ]
+}
+```
 
 ## Interfaces
 - `OnScriptLoaded(callback: (World: RMZWorld) => void)` triggered before world loaded
@@ -18,7 +59,7 @@
 - `OnEnemyKilling(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string) => void)` triggered after entity killing player
 - `OnEnemyKilled(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string) => void)` triggered after entity killed by player
 ```js
-import { PrintLog, RMZWorld } from "./rmz_api.js"
+import { PrintLog, RMZWorld } from "./BedrockScriptingLibrary/rmz_api.js"
 
 RMZWorld.OnScriptLoaded((World) => {
     World.AddCommand("rmz:helloworld", "Say hello world", "Message sent to all players", (origin) => {

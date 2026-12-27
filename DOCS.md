@@ -5,11 +5,11 @@
 - You cannot call a static method on an instance that has been created, You must call it directly from that class
 
 ## Interfaces
-- `Tick(arg0: RMZWorld)` triggered by world tick
-- `OnEnemyTakeDamage(arg0: RMZEntity)` triggered by an entity attacked by a player
+- `Tick(callback: (arg0: RMZWorld) => void)` triggered by world tick
+- `OnEnemyTakeDamage(callback: (arg0: RMZEntity) => void)` triggered by an entity attacked by a player
 ```
 RMZWorld.Tick((world) => {
-  RMZWorld.SendMessage("Hello!);
+  PrintLog("Hello!");
   ...
 });
 
@@ -20,11 +20,10 @@ RMZWorld.OnEnemyTakeDamage((entity) => {
 ```
 
 ## Methods
-- `RMZWorld`
-```
-SendMessage(arg0: string) => void (static) - Send message for all players
-```
-- `RMZEntity`
-```
-GetOrig() => Entity (non-static) - Get original entity object
-```
+- `PrintLog(arg0: any) => void (static)` Print to gui or file log
+
+## Methods `RMZWorld`
+- `SendMessage(arg0: string) => void (static)` Send message for all players
+
+## Methods `RMZEntity`
+- `GetOrig() => Entity (non-static)` Get original entity object

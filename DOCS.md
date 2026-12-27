@@ -23,12 +23,15 @@ RMZWorld.OnEnemyTakeDamage((entity) => {
 });
 ```
 
-## Global Functions (Without class)
+## Global Methods (Without class)
 - `PrintLog(Message: any) => void` print to gui or file log
 - `JsonStr(Data: any) => string` same as `JSON.stringify`
 
 ## Methods `RMZWorld`
 - `GetOrig() => World` get original world object
+- `AddCommand(Command: string, Description: string, SuccessMessage: string, callback: (origin: CustomCommandOrigin) => void) => void` register new slash commands
+
+## Static Methods `RMZWorld`
 - `SendMessage(Message: string) => void` send message for all players
 - `RunCommand(Command: string) => void` run slash command directly
 - `GetPrefs(Id: string) => string | number | boolean | Vector3 | undefined` get dynamic property
@@ -36,7 +39,24 @@ RMZWorld.OnEnemyTakeDamage((entity) => {
 - `GetTime() => number` get world time 0 - 24000
 - ~~`BanWord(Word: string) => void` add word to banned list~~ **UNTESTED**
 - ~~`UnbanWord(Word: string) => void` remove word from banned list~~ **UNTESTED**
-- `AddCommand(Command: string, Description: string, SuccessMessage: string, callback: (origin: CustomCommandOrigin) => void) => void` register new slash commands
 
 ## Methods `RMZEntity`
-- `GetOrig() => Entity` `(non-static)` get original entity object
+- `GetOrig() => Entity` get original entity object
+- `IsValid() => boolean` return `true` if entity is valid
+- `IsHaveHealth() => boolean` return `true` if entity have health (mobs, hostile, etc)
+- `IsPlayer() => boolean` return `true` if entity is player
+- `GetId() => string` get entity type id (ex: minecraft:zombie)
+- `GetDimensionId() => string` get entity dimension id (ex: minecraft:overworld)
+- `Attack(Damage: number) => void` same as `applyDamage`
+- `SendMessage(Message: string) => void` send message for all players
+- `SetMovement(Speed: number) => void` set entity movement speed
+- `SetHealth(Health: number) => void` set entity health count
+- `IsHaveEffect(EffectId: string) => boolean` return `true` if entity have effect
+- `AddEffect(EffectId: string, Duration: number) => void` add effect to entity
+- `RemoveEffect(EffectId: string) => void` remove effect from entity
+- `AddItem(ItemId: string, Count: number) => void` add item to entity
+- `IsHaveTag(Tag: string) => boolean` return `true` if entity have this tag
+- `AddTag(Tag: string) => void` add tag to entity
+- `RemoveTag(Tag: string) => void` remove tag from entity
+- `RemoveFromWorld() => void` remove entity from world
+- `Kill() => void` kill entity

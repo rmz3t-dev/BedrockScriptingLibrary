@@ -70,7 +70,6 @@ RMZWorld.OnScriptLoaded((World) => {
 });
 
 RMZWorld.OnWorldTicked((World, WorldTime) => {
-    PrintLog(`Time of day: ${WorldTime}`);
     if (WorldTime == 18000) {
         RMZWorld.SendMessage("Good night!");
         //...

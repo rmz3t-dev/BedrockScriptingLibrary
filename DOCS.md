@@ -19,7 +19,7 @@ RMZWorld.OnEnemyTakeDamage((entity) => {
 });
 ```
 
-## Methods `Global`
+## Global Functions (Without class)
 - `PrintLog(arg0: any) => void (static)` Print to gui or file log
 
 ## Methods `RMZWorld`

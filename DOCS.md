@@ -13,20 +13,20 @@ MyAddonsBP/
 │   └── main.js    < your entry script
 └── manifest.json
 ```
-- Behavior pack manifest (replace `<UUID>` with [random uuid](https://uuidtools.com/)), [manifest source](https://wiki.bedrock.dev/scripting/scripting-intro)
+- Behavior pack manifest (replace `<UUID 1>` and `<UUID 2>` with a **different** [random uuid](https://uuidtools.com/)), [manifest source](https://wiki.bedrock.dev/scripting/scripting-intro)
 ```json
 {
     "format_version": 2,
     "header": {
         "name": "Bedrock Add-ons",
         "description": "Script API Template",
-        "uuid": "<UUID>",
+        "uuid": "<UUID 1>",
         "version": "1.0.0",
         "min_engine_version": [1, 21, 114]
     },
     "modules": [
         {
-            "uuid": "<UUID>",
+            "uuid": "<UUID 2>",
             "version": "1.0.0",
             "type": "script",
             "language": "javascript",

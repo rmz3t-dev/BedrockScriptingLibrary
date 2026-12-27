@@ -1,3 +1,9 @@
+## Including
+- Download [BedrockScriptingLibrary,zip](modbay.org/rmz3t) here and extract into your `scripts` folders
+- After extracting, add this code into your entry script `import { RMZWorld } from "./rmz_api.js";`
+- If you need, you can add more functions from rmz_api.js `PrintLog` `JsonStr` `RMZEntity`
+- Supported `@minecraft/server` 2.2.0+
+
 ## Interfaces
 - `OnScriptLoaded(callback: (World: RMZWorld) => void)` triggered before world loaded
 - `OnWorldTicked(callback: (World: RMZWorld, WorldTime: number) => void)` triggered by world tick
@@ -12,6 +18,8 @@
 - `OnEnemyKilling(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string) => void)` triggered after entity killing player
 - `OnEnemyKilled(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string) => void)` triggered after entity killed by player
 ```js
+import { PrintLog, RMZWorld } from "./rmz_api.js"
+
 RMZWorld.OnScriptLoaded((World) => {
     World.AddCommand("rmz:helloworld", "Say hello world", "Message sent to all players", (origin) => {
         RMZWorld.SendMessage("Hello World!");

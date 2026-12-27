@@ -12,14 +12,29 @@
 - `OnEnemyKilling(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string) => void)` triggered after entity killing player
 - `OnEnemyKilled(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string) => void)` triggered after entity killed by player
 ```
-RMZWorld.OnWorldTicked((World, WorldTime) => {
-  PrintLog(WorldTime);
-  ...
+RMZWorld.OnScriptLoaded((World) => {
+    AddCommand("rmz:helloworld", "Say hello world", "Message send to all players", (origin) => {
+        RMZWorld.SendMessage("Hello World!");
+        //...
+    });
+    //...
 });
 
-RMZWorld.OnEnemyTakeDamage((entity) => {
-  entity.GetOrig().kill();
-  ...
+RMZWorld.OnWorldTicked((World, WorldTime) => {
+    PrintLog(`Time of day: ${WorldTime}`);
+    if (WorldTime == 18000) {
+        RMZWorld.SendMessage("Good night!");
+        //...
+    }
+    //...
+});
+
+RMZWorld.OnPlayerSpawn((Player, FirstSpawn) => {
+    if (FirstSpawn) {
+        Player.SendMessage("Hello World!");
+        //...
+    }
+    //...
 });
 ```
 

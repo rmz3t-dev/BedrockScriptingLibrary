@@ -5,11 +5,21 @@
 - You cannot call a static method on an instance that has been created, You must call it directly from that class
 
 ## Interfaces
-- `Tick(callback: (arg0: RMZWorld) => void)` triggered by world tick
-- `OnEnemyTakeDamage(callback: (arg0: RMZEntity) => void)` triggered by an entity attacked by a player
+- `OnScriptLoaded(callback: (World: RMZWorld) => void)` triggered before world loaded
+- `OnWorldTicked(callback: (World: RMZWorld, WorldTime: number) => void)` triggered by world tick
+- `OnChatSend(callback: (Message: string) => void)` triggered before chat received
+- `OnEntitySpawn(callback: (Entity: RMZEntity, Cause: string) => void)` triggered after entity spawned
+- `OnPlayerSpawn(callback: (Player: RMZEntity, FirstSpawn: boolean) => void)` triggered after player spawned
+- `OnPlayerHealthChange(callback: (Player: RMZEntity, OldHPValue: number, NewHPValue: number) => void)` triggered after player health changed
+- `OnPlayerTakeDamage(callback: (Player: RMZEntity, DamageFrom: RMZEntity | undefined, Cause: string, Damage: number) => void)` triggered after player hurt (fall, enemy attack, etc)
+- `OnPlayerKilling(callback: (Player: RMZEntity, Entity: RMZEntity | undefined, Cause: string) => void)` triggered after player killing entity or other player
+- `OnPlayerKilled(callback: (Player: RMZEntity, Entity: RMZEntity | undefined, Cause: string) => void)` triggered after player killed
+- `OnEnemyTakeDamage(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string, Damage: number) => void)` triggered after entity hurt by player attack
+- `OnEnemyKilling(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string) => void)` triggered after entity killing player
+- `OnEnemyKilled(callback: (Entity: RMZEntity, Player: RMZEntity, Cause: string) => void)` triggered after entity killed by player
 ```
-RMZWorld.Tick((world) => {
-  PrintLog("Hello!");
+RMZWorld.OnWorldTicked((World, WorldTime) => {
+  PrintLog(WorldTime);
   ...
 });
 
@@ -20,10 +30,19 @@ RMZWorld.OnEnemyTakeDamage((entity) => {
 ```
 
 ## Global Functions (Without class)
-- `PrintLog(arg0: any) => void` `(static)` Print to gui or file log
+- `PrintLog(Message: any) => void` `(static)` print to gui or file log
+- `JsonStr(Data: any) => string` `(static)` same as `JSON.stringify`
 
 ## Methods `RMZWorld`
-- `SendMessage(arg0: string) => void` `(static)` Send message for all players
+- `GetOrig() => World` `(non-static)` get original world object
+- `SendMessage(Message: string) => void` `(static)` send message for all players
+- `RunCommand(Command: string) => void` `(static)` run slash command directly
+- `GetPrefs(Id: string) => any` `(static)` get dynamic property
+- `SetPrefs(Id: string, Value: any) => void` `(static)` set dynamic property
+- `GetTime() => number` `(static)` get world time 0 - 24000
+- ~~`BanWord(Word: string) => void` `(static)` add word to banned list~~
+- ~~`UnbanWord(Word: string) => void` `(static)` remove word from banned list~~
+- `AddCommand(Command: string, Description: string, Message: string, callback: (origin: origin) => void) => void` `(static)` register new slash commands
 
 ## Methods `RMZEntity`
-- `GetOrig() => Entity` `(non-static)` Get original entity object
+- `GetOrig() => Entity` `(non-static)` get original entity object

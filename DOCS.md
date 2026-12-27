@@ -30,8 +30,8 @@ RMZWorld.OnEnemyTakeDamage((entity) => {
 ```
 
 ## Global Functions (Without class)
-- `PrintLog(Message: any) => void` `(static)` print to gui or file log
-- `JsonStr(Data: any) => string` `(static)` same as `JSON.stringify`
+- `PrintLog(Message: any) => void` print to gui or file log
+- `JsonStr(Data: any) => string` same as `JSON.stringify`
 
 ## Methods `RMZWorld`
 - `GetOrig() => World` `(non-static)` get original world object
@@ -40,9 +40,9 @@ RMZWorld.OnEnemyTakeDamage((entity) => {
 - `GetPrefs(Id: string) => any` `(static)` get dynamic property
 - `SetPrefs(Id: string, Value: any) => void` `(static)` set dynamic property
 - `GetTime() => number` `(static)` get world time 0 - 24000
-- ~~`BanWord(Word: string) => void` `(static)` add word to banned list~~
-- ~~`UnbanWord(Word: string) => void` `(static)` remove word from banned list~~
-- `AddCommand(Command: string, Description: string, Message: string, callback: (origin: origin) => void) => void` `(static)` register new slash commands
+- ~~`BanWord(Word: string) => void` `(static)` add word to banned list~~ **UNTESTED**
+- ~~`UnbanWord(Word: string) => void` `(static)` remove word from banned list~~ **UNTESTED**
+- `AddCommand(Command: string, Description: string, SuccessMessage: string, callback: (origin: CustomCommandOrigin) => void) => void` `(static)` register new slash commands
 
 ## Methods `RMZEntity`
 - `GetOrig() => Entity` `(non-static)` get original entity object
